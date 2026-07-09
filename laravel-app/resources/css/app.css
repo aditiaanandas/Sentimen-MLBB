@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    /* Global Typography */
+    *, body {
+        @apply font-outfit !important;
+    }
+    
+    .ml-font-gaming {
+        @apply font-gaming tracking-wider !important;
+    }
+    
+    .ml-title-gradient {
+        font-family: 'Orbitron', sans-serif !important;
+        font-weight: 950 !important;
+        color: #ffffff !important;
+        text-shadow: 0 2px 4px #000000, 0 0 8px #000000, 0 0 15px rgba(0, 188, 212, 0.5), 0 0 30px rgba(0, 0, 0, 0.9) !important;
+        letter-spacing: 0.03em !important;
+    }
+
+    /* Page Layout & Containers */
+    .ml-bg-light {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+    }
+    
+    .ml-card-light {
+        background-color: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+        @apply rounded-xl p-6 text-slate-900 !important;
+    }
+    
+    .ml-input-light {
+        background-color: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        @apply text-slate-900 !important;
+    }
+    
+    .ml-input-light:focus {
+        border-color: theme('colors.gaming.cyan') !important;
+        outline: none !important;
+        box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.15) !important;
+    }
+    
+    .ml-btn-cyan {
+        background: linear-gradient(to right, theme('colors.gaming.cyanDark'), theme('colors.gaming.cyan')) !important;
+        @apply text-white !important;
+    }
+    
+    .ml-btn-cyan:hover {
+        background: linear-gradient(to right, #00838F, theme('colors.gaming.cyanDark')) !important;
+    }
+    
+    .ml-grid-layout {
+        @apply grid grid-cols-1 gap-6 !important;
+    }
+
+    /* Algorithm Grid spacing */
+    .ml-algo-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+    }
+    
+    /* Colored Algorithm Cards */
+    .ml-card-rf {
+        background: linear-gradient(135deg, theme('colors.gaming.greenStart') 0%, theme('colors.gaming.greenEnd') 100%) !important;
+        border: 1px solid rgba(255,255,255,0.15) !important;
+        box-shadow: 0 10px 30px rgba(34, 168, 90, 0.3) !important;
+        border-radius: 1rem !important;
+    }
+    
+    .ml-card-knn {
+        background: linear-gradient(135deg, theme('colors.gaming.orangeDark') 0%, theme('colors.gaming.orange') 100%) !important;
+        border: 1px solid rgba(255,255,255,0.15) !important;
+        box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3) !important;
+        border-radius: 1rem !important;
+    }
+
+    .ml-card-rf .card-divider,
+    .ml-card-knn .card-divider {
+        border-color: rgba(255,255,255,0.25) !important;
+    }
+    
+    .ml-card-rf .metric-sub,
+    .ml-card-knn .metric-sub {
+        background-color: rgba(255,255,255,0.15) !important;
+        border-color: rgba(255,255,255,0.2) !important;
+    }
+    
+    /* Tables */
+    .ml-table-header {
+        background-color: theme('colors.gaming.cyan') !important;
+        @apply text-white !important;
+    }
+    
+    .ml-text-cyan {
+        color: theme('colors.gaming.cyan') !important;
+    }
+
+    /* Footer */
+    .ml-footer-bg {
+        background-color: theme('colors.gaming.cyan') !important;
+    }
+
+    /* Hero Banner elements */
+    .ml-hero-banner {
+        background: linear-gradient(135deg, theme('colors.gaming.cyanDeep') 0%, #00838f 40%, #00acc1 75%, theme('colors.gaming.cyan') 100%) !important;
+        box-shadow: 0 10px 30px rgba(0, 188, 212, 0.15) !important;
+        @apply relative overflow-hidden min-h-[380px] !important;
+    }
+
+    .ml-banner-container {
+        @apply flex flex-col items-center justify-center w-full relative py-10 px-6 z-[5] !important;
+    }
+
+    .ml-banner-left {
+        @apply w-full flex justify-center items-center relative mb-10 !important;
+    }
+
+    .ml-banner-right {
+        @apply w-full flex flex-col items-center text-center z-10 !important;
+    }
+
+    .ml-banner-circle {
+        @apply w-[220px] h-[220px] rounded-full overflow-hidden flex items-center justify-center z-10 shadow-lg !important;
+        background-color: rgba(255, 255, 255, 0.1) !important;
+        border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    }
+
+    .ml-banner-ring-1 {
+        @apply absolute w-[260px] h-[260px] rounded-full border border-white/5 !important;
+    }
+    .ml-banner-ring-2 {
+        @apply absolute w-[300px] h-[300px] rounded-full border border-white/10 !important;
+    }
+    .ml-banner-ring-3 {
+        @apply absolute w-[340px] h-[340px] rounded-full border border-white/5 !important;
+    }
+}
+
+@layer utilities {
+    /* Responsive overrides */
+    @media (min-width: 1024px) {
+        .ml-grid-layout {
+            grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+        }
+        .ml-algo-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+        .ml-col-6 {
+            grid-column: span 6 / span 6 !important;
+        }
+        .ml-col-5 {
+            grid-column: span 5 / span 5 !important;
+        }
+        .ml-col-7 {
+            grid-column: span 7 / span 7 !important;
+        }
+        .ml-col-12 {
+            grid-column: span 12 / span 12 !important;
+        }
+        
+        .ml-banner-container {
+            @apply flex-row justify-between p-12 !important;
+        }
+        .ml-banner-left {
+            width: 45% !important;
+            @apply mb-0 !important;
+        }
+        .ml-banner-right {
+            width: 50% !important;
+            @apply items-start text-left !important;
+        }
+        .ml-banner-circle {
+            @apply w-[280px] h-[280px] !important;
+        }
+        .ml-banner-ring-1 { width: 330px !important; height: 330px !important; }
+        .ml-banner-ring-2 { width: 380px !important; height: 380px !important; }
+        .ml-banner-ring-3 { width: 430px !important; height: 430px !important; }
+        
+        /* Table overrides for full width on desktop/laptop */
+        .ml-desktop-table-full {
+            width: 100% !important;
+        }
+        .ml-desktop-first-col {
+            width: 100% !important;
+            max-width: none !important;
+            white-space: normal !important;
+            overflow: visible !important;
+        }
+    }
+
+    @media (max-width: 639px) {
+        .ml-predictor-badge {
+            @apply hidden !important;
+        }
+    }
+}
