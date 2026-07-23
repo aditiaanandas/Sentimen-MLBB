@@ -28,7 +28,6 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        // ── TAMBAHKAN blok ini ──
     if ($request->user()->isAdmin()) {
         return redirect()->intended(route('dashboard', absolute: false));
         // sementara arahkan ke 'dashboard' juga, nanti diganti ke
